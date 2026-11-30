@@ -1,0 +1,40 @@
+---
+title: "Class Reference"
+author: "Derek Willis"
+output:
+  html_document:
+    theme: cerulean
+    highlight: pygments
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Welcome to the National Park data group project!
+
+Cooper, Cassie and Jack!
+
+### Notes are below
+
+feel free to add more!
+
+```{r}
+#load in swag
+library(tidycensus)
+library(janitor)
+library(tidycensus)
+library(ggplot2)
+library(hoopR)
+library()
+```
+
+### How to install and load the tidyverse
+
+```{r}
+
+```
