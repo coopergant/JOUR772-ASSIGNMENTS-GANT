@@ -24,12 +24,17 @@ Cooper, Cassie and Jack!
 feel free to add more!
 
 ```{r}
-setwd("~/jour472/data_journalism_2024_fall")
+#load in swag
+library(tidycensus)
+library(janitor)
+library(tidycensus)
+library(ggplot2)
+library(hoopR)
 ```
 
-### How to install and load the tidyverse
+### actual data work below!
 
 ```{r}
-install.packages("tidyverse")
-library(tidyverse)
+read_csv()
+
 ```
