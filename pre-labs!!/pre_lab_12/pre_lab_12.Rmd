@@ -40,6 +40,7 @@ Let's read in this data and examine it:
 ### Task 2: Read in data
 
 **Task** Run the following code and describe the dataframe it outputs. **Answer**
+It tells us the text from the enforcement order, just as a document.
 
 ```{r}
 alerts <- read_rds("data/md_doc_alerts.rds")
@@ -65,7 +66,7 @@ If you are trying to create a list of unique words, R will treat differences in 
 
 ### Task 4: Trying out unique
 
-**Task** Run the following code and describe what the `unique` function does to the original list of words. **Answer**
+**Task** Run the following code and describe what the `unique` function does to the original list of words. **Answer** highlights unique, first-to-be-said words
 
 ```{r}
 a_list_of_words <- c("Dog", "dog", "dog", "cat", "cat", ",")
@@ -76,7 +77,7 @@ Fortunately, this is a solved problem with tidytext, which has a function called
 
 ### Task 5: Trying out unnest_tokens
 
-**Task** Run the following code and describe the output of using the `unnest_tokens` function. **Answer**
+**Task** Run the following code and describe the output of using the `unnest_tokens` function. **Answer** it split the text column in the data frame into individual tokens
 
 ```{r}
 unique_words <- alerts |> select(text) |>
@@ -86,7 +87,7 @@ View(unique_words)
 
 ### Task 6: Make a column chart
 
-**Task** Run the following code and describe what the resulting graphic shows. Is it interesting? **Answer**
+**Task** Run the following code and describe what the resulting graphic shows. Is it interesting? **Answer** Not really, since prepositional words like "the" and connecting phrases like "but" and "and" are on top. 
 
 Now we can look at the top words in this dataset. Let's limit ourselves to making a plot of the top 25 words, and we'll use the function `count` to do the counting:
 
@@ -133,6 +134,7 @@ From there, we can get a simple word frequency by just grouping them together an
 ### Task 8: Using anti_join
 
 **Task** Run the following code and describe the results. Is it more interesting than before? **Answer**
+Sorta, yea! Now its medical terminology, but not really anything out of the ordinary, per se.
 
 ```{r}
 unique_words |>
@@ -165,7 +167,7 @@ Then we can create top 10 lists for both of them and compare:
 
 ### Task 10: Create dataframes with the top 10 words in each year
 
-**Task** Run the following code and describe the results. **Answer**
+**Task** Run the following code and describe the results. **Answer** A list of the most frequent words in a doc by percentage of amount times it is in the docs
 
 ```{r}
 unique_words_2023 |>
@@ -203,7 +205,7 @@ So this block is is going to do the following:
 
 ### Task 11: Create a dataframe with the top 10 two-word phrases for 2021
 
-**Task** Run the following code and describe the results. **Answer**
+**Task** Run the following code and describe the results. **Answer** It gives us the most-used couplets of words!
 
 ```{r}
 alerts |>
@@ -223,7 +225,7 @@ And we already have a different, more nuanced result. We can see that "summary s
 
 ### Task 12: Create a dataframe with the top 10 two-word phrases for 2023
 
-**Task** Run the following code and describe the results. **Answer**
+**Task** Run the following code and describe the results. **Answer** This one I had to have drawn to me lmao. It is just the most frequent couplets which dont have a banned word (boring prepositional phrases) as either the first or second word of the couplet
 
 ```{r}
 alerts |>
@@ -243,7 +245,7 @@ And 2024?
 
 ### Task 13: Create a dataframe with the top 10 two-word phrases for 2024
 
-**Task** Run the following code and describe the results. **Answer**
+**Task** Run the following code and describe the results. **Answer** Now the same as before but by percenatge of docs each couplet is referenced in!
 
 ```{r}
 alerts |>
@@ -270,7 +272,7 @@ Another popular use of text analysis is to measure the sentiment of a word - whe
 ### Task 14: Load the bing lexicon and produce sentiments for our 2021-2023 unique words
 
 **Task** Run the following code and describe the results. Do any of the sentiments seem incorrect or counter-intuitive? **Answer**
-
+ Yes! "work" could be positive or negative. It is listed as positive, but it could be "X doctor cannot work in the state of Maryland ever again" and I can promise you the doctor does not see that as positive, lol!
 ```{r}
 bing <- get_sentiments("bing")
 
