@@ -36,5 +36,4 @@ library(hoopR)
 
 ```{r}
 read_csv()
-
 ```
