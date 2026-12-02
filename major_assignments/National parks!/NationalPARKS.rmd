@@ -34,6 +34,20 @@ library(hoopR)
 
 ### actual data work below!
 
+## Deliverable 2
+
+So, we need to shows basic exploratory analysis to demonstrate an understanding of the dataset, including the number of rows and columns, any obvious limitations or flaws and any reasons why it might not be able to answer the questions you've posed last week.
+
+Describe the limits of the data in terms of timeframe, what is and is not included and any codes or other information you'd need to find definitions for, and what you've done to better define it.
+
+The limits of the data come in that it's YEARLY, but time-wise there isnt any real limitation since it goes back to 1904. It is very comprehensive.
+
+The only code we need definition for is TRV (total recreation visits) and how they define a recreation visit. The data is kinda self-explanatory, the amount of visitors goes up or down. Some of the limitations though come from the usage of REGIONS instead of STATES, so if we want to process the data by state lines, we have to be mindful of that!
+
 ```{r}
-read_csv()
+visitation_by_year <- read.csv("visitation_by_year.csv", skip = 3) |> clean_names()
+colnames(visitation_by_year)
+view(visitation_by_year)
+print(visitation_by_year)
+count(visitation_by_year)
 ```
