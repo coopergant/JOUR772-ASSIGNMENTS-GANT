@@ -25,9 +25,9 @@ feel free to add more!
 
 ```{r}
 #load in swag
+library(tidyverse)
 library(tidycensus)
 library(janitor)
-library(tidycensus)
 library(ggplot2)
 library(hoopR)
 ```
@@ -44,8 +44,10 @@ The limits of the data come in that it's YEARLY, but time-wise there isnt any re
 
 The only code we need definition for is TRV (total recreation visits) and how they define a recreation visit. The data is kinda self-explanatory, the amount of visitors goes up or down. Some of the limitations though come from the usage of REGIONS instead of STATES, so if we want to process the data by state lines, we have to be mindful of that!
 
-# Q1:
-
+# Q1: Yearly Park visits
+Which have gained or lost visitors year over year? (WE HAVE DATA)
+The Great Smoky Mountains have taken a massive hit in the last three years and is currently recovering -- but thats attributable largely to Hurricane Helene and how it impacted roadways and what parts of the park were open. Bryce Canyon and Grand Canyon, however, we cannot say the same of. Those parks have been seeing a decline in recent years, and we want to understand why -- especially for the Grand Canyon, a staple of American tourism ESPECIALLY for the SW region of the US. Inversely, we are curious why the Redwoods and Hawaii have seen 
+such a huge increase? Is it marketing, new media, revenovations, or other? People are poor nowadays, yes, so maybe the Redwoods (drivable from the continental US) makes sense -- but Hawaii? Many questions to be asked of WHY HI?
 ```{r}
 visitation_by_year <- read_csv("visitation_by_year.csv", skip = 3) |> clean_names()
 
@@ -60,29 +62,85 @@ JUST_NP_visitors <- visitation_by_year |>
 JUST_NP_visitors |>
   ggplot() +
   geom_line(aes(x = year, y = total_visits)) +
-  theme_minimal() 
+  geom_vline(xintercept = 2020, color = "red", linetype = "dashed") +
+  labs(title = "Total National Park visits by year", x = "Year", y = "Total visits") +
+  theme_minimal()
+
+park_change <- visitation_by_year |>
+  filter(year == 2024 | year == 2025) |>
+  pivot_wider(id_cols = park_name, names_from = year, values_from = trv, names_prefix = "visits_") |>
+  mutate(change = visits_2025 - visits_2024,
+         pct_change = change / visits_2024 * 100) |>
+  arrange(desc(change))
+
+park_change
+
+top_and_bottom <- bind_rows(head(park_change, 5), tail(park_change, 5))
+
+top_and_bottom |>
+  ggplot() +
+  geom_col(aes(x = reorder(park_name, change), y = change, fill = change > 0)) +
+  coord_flip() +
+  labs(title = "Biggest gains and losses in visits, 2024 to 2025",
+       x = "Park", y = "Change in visits", fill = "Gained?") +
+  theme_minimal()
 
 ```
 
-# Q2:
+# Q2: Helene Covid Smokies
+
+How did hurricane Helene impact visitation to Great Smoky Mountain NP? And has the traffic of visitors recovered? (WE HAVE DATA)
+It has been a long, slow climb for the Great Smoky Mountains National Park since Hurricane Helene devastated the park in Sept. 2024. It saw heavy increases in visitor ship in the last part of 2025, and appears on track to return to a "regular" visitorship by 2027, it has not hit the peak since before the storm, and should the data trend continue, wont be back to its peak until 2028. How does the park plan on recovering -- that is our grand question! We are curious WHY they have been delayed in re-opening roadways int he area, and now that theyre back open, how can they convince people to visit!
 
 ```{r}
-TKTKTKTK
+smokies_since_covid |> 
+  mutate(date = make_date(year = year, month = month, day = 1)) |> 
+  arrange(date) |> filter(statistic == 'TV' & unit_code == 'GRSM' & year >= 2020) 
+  
+
+smokies_since_covid |> 
+  filter(date >= as.Date("2023-09-01")) |> 
+  ggplot(aes(x = date, y = value)) +
+  geom_line() +
+  geom_vline(xintercept = as.Date("2024-09-01"), color = "red", linetype = "dashed") +
+  labs(
+    title = "Total National Park visits by year",
+    x = "Year",
+    y = "Total visits" ) +
+  theme_minimal()
+
 ```
 
-# Q3:
+# Q3: Covid ALL parks
+
+How did COVID impact visitation? (WE HAVE DATA)
+While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid.
 
 ```{r}
-TKTKTKTK
+covid_monthly_nps <- NEWEST_JACK_DATA_SET |> mutate(date = make_date(year = year, month = month, day = 1)) |> arrange(date) |> filter(statistic == 'TV' & date >= 2019-01-01) 
+
+ggplot(data = subset(covid_monthly_nps, date >= as.Date("2019-01-01")),
+  aes(x = date, y = value)) +
+  geom_col(fill = "steelblue") +
+  geom_vline(xintercept = as.Date("2020-04-01"), color = "red", linetype = "dashed") +
+  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
+  labs(title = "Total National Park visits by month", x = "Year", y = "Total visits") +
+  theme_minimal()
+
 ```
 
-# Q4:
+# Q4: Nat. Mall Trump
+
+Is visitation to the WHITE HOUSE impacted by the affiliation of the current administration? (WE HAVE DATA)
+Note to Prof. Trielli: this is the problem we were trying to solve in class. any guidance you can provide would be appreciated!
 
 ```{r}
-TKTKTKTK
+WHITEHOUSE_by_year <- visitation_by_year |> filter('Park Name' == 'White House') |> pivot_longer(cols = 1954:2026, names_to = "year", names_transform = as.integer, values_to = "visitors" )
 ```
 
-# Q5:
+# Q5: State up downs
+
+Which states have seen the biggest climbs and drops in national park visitation? 
 
 ```{r}
 TKTKTKTK
