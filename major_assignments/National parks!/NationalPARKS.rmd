@@ -93,21 +93,17 @@ How did hurricane Helene impact visitation to Great Smoky Mountain NP? And has t
 It has been a long, slow climb for the Great Smoky Mountains National Park since Hurricane Helene devastated the park in Sept. 2024. It saw heavy increases in visitor ship in the last part of 2025, and appears on track to return to a "regular" visitorship by 2027, it has not hit the peak since before the storm, and should the data trend continue, wont be back to its peak until 2028. How does the park plan on recovering -- that is our grand question! We are curious WHY they have been delayed in re-opening roadways int he area, and now that theyre back open, how can they convince people to visit!
 
 ```{r}
-smokies_since_covid |> 
-  mutate(date = make_date(year = year, month = month, day = 1)) |> 
-  arrange(date) |> filter(statistic == 'TV' & unit_code == 'GRSM' & year >= 2020) 
-  
+
+smokies_since_covid <- read_csv('main_data.csv') |> clean_names() 
 
 smokies_since_covid |> 
+  mutate(date = make_date(year = year, month = month, day = 1)) |> 
+  arrange(date) |> filter(statistic == 'TV' & unit_code == 'GRSM' & year >= 2020) |> 
   filter(date >= as.Date("2023-09-01")) |> 
   ggplot(aes(x = date, y = value)) +
   geom_line() +
-  geom_vline(xintercept = as.Date("2024-09-01"), color = "red", linetype = "dashed") +
-  labs(
-    title = "Total National Park visits by year",
-    x = "Year",
-    y = "Total visits" ) +
-  theme_minimal()
+  geom_vline(xintercept = as.Date("2024-09-30"), color = "red", linetype = "dashed") +
+  labs(title = "Smoky Mountain NP climbing back to regular attendance numbers after Hurrice Helene in late 2024", x = "Month", y = "Total visits" ) + theme_minimal()
 
 ```
 
@@ -117,9 +113,12 @@ How did COVID impact visitation? (WE HAVE DATA)
 While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid.
 
 ```{r}
+
+NEWEST_JACK_DATA_SET <- read_csv('main_data.csv') |> clean_names()
+
 covid_monthly_nps <- NEWEST_JACK_DATA_SET |> mutate(date = make_date(year = year, month = month, day = 1)) |> arrange(date) |> filter(statistic == 'TV' & date >= 2019-01-01) 
 
-ggplot(data = subset(covid_monthly_nps, date >= as.Date("2019-01-01")),
+ggplot(data = subset(covid_monthly_nps, date >= as.Date("2015-01-01")),
   aes(x = date, y = value)) +
   geom_col(fill = "steelblue") +
   geom_vline(xintercept = as.Date("2020-04-01"), color = "red", linetype = "dashed") +
@@ -135,7 +134,32 @@ Is visitation to the WHITE HOUSE impacted by the affiliation of the current admi
 Note to Prof. Trielli: this is the problem we were trying to solve in class. any guidance you can provide would be appreciated!
 
 ```{r}
-WHITEHOUSE_by_year <- visitation_by_year |> filter('Park Name' == 'White House') |> pivot_longer(cols = 1954:2026, names_to = "year", names_transform = as.integer, values_to = "visitors" )
+
+WHITEHOUSE_by_year <- read_csv('main_data.csv') |> clean_names()
+
+WHITEHOUSE_by_year |> filter(unit_code == "WHHO") |> group_by(statistic) |> summarise(total = sum(value))
+
+WHITEHOUSE_by_year <- WHITEHOUSE_by_year |>
+  filter(unit_code == "WHHO" & statistic == "TV") |>
+  group_by(year) |>
+  summarise(total_visits = sum(value))
+
+WHITEHOUSE_by_year |>
+  ggplot() +
+  geom_line(aes(x = year, y = total_visits)) +
+  theme_minimal() +
+  labs(title = "White House visits by year", x = "Year", y = "Total visits", caption = "Source: National Park Service")
+
+
+WHITEHOUSE_by_year |> filter('Park Name' == 'White House') |> pivot_longer(
+  cols = x2025:x1904,
+  names_to = "year",
+  names_transform = list(year = readr::parse_number),
+  values_to = "visitors"
+)
+
+
+
 ```
 
 # Q5: State up downs
