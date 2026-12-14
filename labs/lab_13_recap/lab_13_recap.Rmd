@@ -76,7 +76,7 @@ ggplot(OVERDUE_PCT) +
   geom_bar(aes(x = reorder(NAMELSAD, pct_overdue), weight = pct_overdue)) +
   coord_flip() +
   theme_minimal() +
-  labs(title = "TKTK TITLE", x = "County name", y = "Amount of facilities with overdue inspections")
+  labs(title = "MOCO LEADS MD IN FACILITIES W OVERDUE INSPECTIONS", x = "County name", y = "Amount of facilities with overdue inspections")
 ```
 
 ##### **A2: Montgomery County is** the county with the largest percentage of facilities with overdue inspections
@@ -122,7 +122,7 @@ ggplot() +
   geom_sf(data = MAPPP_DATA, aes(fill = children_per_facility)) +
   theme_minimal() +
   scale_fill_viridis_b(option = "magma") +
-  labs(title = "TKTK NOTE ABOUT DATA", fill = "Children under 5 per facility")
+  labs(title = "GARRET COUNTY HAS WORST % SO FAR ", fill = "Children under 5 per facility")
 ```
 
 ##### **A4**: The western arm of the state (Garrett County and those near West Virginia) has the most need for facilities according to its child-to-facility percentage!
