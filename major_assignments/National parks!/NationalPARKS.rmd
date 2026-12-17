@@ -142,7 +142,6 @@ ggplot(data = subset(covid_monthly_nps, date >= as.Date("2015-01-01")),
   aes(x = date, y = value)) +
   geom_col(fill = "steelblue") +
   geom_vline(xintercept = as.Date("2020-04-01"), color = "red", linetype = "dashed") +
-  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   labs(title = "Total National Park visits by month", x = "Year", y = "Total visits") +
   theme_minimal()
 
@@ -170,7 +169,6 @@ WHITEHOUSE_by_year |>
   ggplot() +
   geom_line(aes(x = year, y = total_visits)) +
   geom_vline(xintercept = c(1981, 1989, 1993, 2001, 2009, 2017, 2021, 2025), color = "red", linetype = "dashed") +
-  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   theme_minimal() +
   labs(title = "White House visits by year", x = "Year", y = "Total visits")
 
