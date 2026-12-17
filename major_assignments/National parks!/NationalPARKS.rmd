@@ -130,7 +130,7 @@ smokies_since_covid |>
 
 [How did COVID impact visitation?]{.underline}
 
-While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid. The parks climbed the first three years after covid and have spent the last two summers hitting a peak slightly-less than the one it saw in 2023.
+While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid. The parks climbed the first three years after covid and have spent the last two summers hitting a peak slightly-less than the one it saw in 2023. In general, the code reflects that we are in a SLOW but steady crawl back to the habits we had before covid, but the major political shifts around national parks could impact this data (whats considered a NP, where NPs get their funding, etc!)
 
 ```{r}
 
@@ -147,14 +147,13 @@ ggplot(data = subset(covid_monthly_nps, date >= as.Date("2015-01-01")),
   theme_minimal()
 
 ```
-
 # Q4: Nat. Mall Trump
 
 [Is visitation to the WHITE HOUSE impacted by the affiliation of the current administration?]{.underline}
 
 *{UPDATED NOTE to Prof. Trielli: For the intention of this question, we realized we could just add in aes lines and chart the data by year since its only focusing on Trump. I added an extra Q at the end though to help contrast the second part of the question which is "current administration"... meaning it has to be put against a backdrop of other presidents. So for this question, we can answer by just eyeballing the lines and seeing how it contrasts. But, for the greater data inquiry, see Q6 below.}*
 
-Overall, it is too hard to know if visitorship is on a trend upwards or downwards based solely on the SECOND Trump term, but we can see that visitorship to the White House has been on an overall decline after it was temporarily paused for visitors following 9/11. It saw a huge spike of visitorship in the second Obama term, but has been somewhat floating of an average of 250k visitors if you account for the major drops (Covid, Trump 1.0 protests) with the spikes.
+Overall, it is too hard to know if visitorship is on a trend upwards or downwards based solely on the SECOND Trump term, but we can see that visitorship to the White House has been on an overall decline after it was temporarily paused for visitors following 9/11. It saw a huge spike of visitorship in the second Obama term, but has been somewhat floating of an average of 250k visitors if you account for the major drops (Covid, Trump 1.0 protests) with the spikes. I am curious if this is also connected to the new online reservation system where you have to request MONTHS in advance to have a chance at getting in. 
 
 ```{r}
 
@@ -174,7 +173,6 @@ WHITEHOUSE_by_year |>
   scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   theme_minimal() +
   labs(title = "White House visits by year", x = "Year", y = "Total visits")
-
 
 ```
 
@@ -205,9 +203,9 @@ LONG_mega_WH_DATA
 By_prezzy_numbers <- LONG_mega_WH_DATA |>
   drop_na(visitors) |>
   mutate(president = case_when(
-    year >= 2025 ~ "Trump (SECOND term)",
+    year >= 2025 ~ "Trump 2 so far",
     year >= 2021 ~ "Biden",
-    year >= 2017 ~ "Trump (FIRST term)",
+    year >= 2017 ~ "Trump (FIRST )",
     year >= 2009 ~ "Obama",
     year >= 2001 ~ "G.W. Bush",
     year >= 1993 ~ "Clinton",
@@ -228,8 +226,8 @@ By_prezzy_numbers <- LONG_mega_WH_DATA |>
     year >= 1909 ~ "Taft",
     .default = "T. Roosevelt")) |>
   group_by(president) |>
-  summarise(total_visits = sum(visitors), first_year = min(year), years_counted = n()) |>
-  mutate(avg_per_year = total_visits / years_counted) |>
+  summarise(total_visits = sum(visitors), first_year = min(year), years_in_office_during_this_term = n()) |>
+  mutate(average_PER_YEARRR = total_visits / years_in_office_during_this_term) |>
   arrange(first_year)
 
 By_prezzy_numbers
@@ -238,8 +236,6 @@ By_prezzy_numbers
 By_prezzy_numbers |>
   ggplot() +
   geom_bar(aes(x = reorder(president, first_year), weight = total_visits)) +
-  coord_flip() +
-  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   theme_minimal() +
   labs(title = "Will Trump 2.0 continue slump of WH visitorship?", x = "President", y = "Total White House visits during tenure")
 
