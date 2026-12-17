@@ -173,7 +173,7 @@ WHITEHOUSE_by_year |>
   geom_vline(xintercept = c(1981, 1989, 1993, 2001, 2009, 2017, 2021, 2025), color = "red", linetype = "dashed") +
   scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   theme_minimal() +
-  labs(title = "White House visits by year", x = "Year", y = "Total visits", caption = "Source: National Park Service")
+  labs(title = "White House visits by year", x = "Year", y = "Total visits")
 
 
 ```
