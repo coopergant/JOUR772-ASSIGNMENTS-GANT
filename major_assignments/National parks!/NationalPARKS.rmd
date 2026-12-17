@@ -140,19 +140,20 @@ covid_monthly_nps <- NEWEST_JACK_DATA_SET |> mutate(date = make_date(year = year
 
 ggplot(data = subset(covid_monthly_nps, date >= as.Date("2015-01-01")),
   aes(x = date, y = value)) +
-  geom_col(fill = "steelblue") +
+  geom_col(fill = "green") +
   geom_vline(xintercept = as.Date("2020-04-01"), color = "red", linetype = "dashed") +
   labs(title = "Total National Park visits by month", x = "Year", y = "Total visits") +
   theme_minimal()
 
 ```
+
 # Q4: Nat. Mall Trump
 
 [Is visitation to the WHITE HOUSE impacted by the affiliation of the current administration?]{.underline}
 
 *{UPDATED NOTE to Prof. Trielli: For the intention of this question, we realized we could just add in aes lines and chart the data by year since its only focusing on Trump. I added an extra Q at the end though to help contrast the second part of the question which is "current administration"... meaning it has to be put against a backdrop of other presidents. So for this question, we can answer by just eyeballing the lines and seeing how it contrasts. But, for the greater data inquiry, see Q6 below.}*
 
-Overall, it is too hard to know if visitorship is on a trend upwards or downwards based solely on the SECOND Trump term, but we can see that visitorship to the White House has been on an overall decline after it was temporarily paused for visitors following 9/11. It saw a huge spike of visitorship in the second Obama term, but has been somewhat floating of an average of 250k visitors if you account for the major drops (Covid, Trump 1.0 protests) with the spikes. I am curious if this is also connected to the new online reservation system where you have to request MONTHS in advance to have a chance at getting in. 
+Overall, it is too hard to know if visitorship is on a trend upwards or downwards based solely on the SECOND Trump term, but we can see that visitorship to the White House has been on an overall decline after it was temporarily paused for visitors following 9/11. It saw a huge spike of visitorship in the second Obama term, but has been somewhat floating of an average of 250k visitors if you account for the major drops (Covid, Trump 1.0 protests) with the spikes. I am curious if this is also connected to the new online reservation system where you have to request MONTHS in advance to have a chance at getting in.
 
 ```{r}
 
@@ -170,7 +171,7 @@ WHITEHOUSE_by_year |>
   geom_line(aes(x = year, y = total_visits)) +
   geom_vline(xintercept = c(1981, 1989, 1993, 2001, 2009, 2017, 2021, 2025), color = "red", linetype = "dashed") +
   theme_minimal() +
-  labs(title = "White House visits by year", x = "Year", y = "Total visits")
+  labs(title = "White House visits by year. Red line = new prez", x = "Year", y = "Total visits")
 
 ```
 
