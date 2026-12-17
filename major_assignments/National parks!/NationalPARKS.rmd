@@ -45,9 +45,15 @@ The limits of the data come in that it's YEARLY, but time-wise there isnt any re
 The only code we need definition for is TRV (total recreation visits) and how they define a recreation visit. The data is kinda self-explanatory, the amount of visitors goes up or down. Some of the limitations though come from the usage of REGIONS instead of STATES, so if we want to process the data by state lines, we have to be mindful of that!
 
 # Q1: Yearly Park visits
-Which have gained or lost visitors year over year? (WE HAVE DATA)
-The Great Smoky Mountains have taken a massive hit in the last three years and is currently recovering -- but thats attributable largely to Hurricane Helene and how it impacted roadways and what parts of the park were open. Bryce Canyon and Grand Canyon, however, we cannot say the same of. Those parks have been seeing a decline in recent years, and we want to understand why -- especially for the Grand Canyon, a staple of American tourism ESPECIALLY for the SW region of the US. Inversely, we are curious why the Redwoods and Hawaii have seen 
-such a huge increase? Is it marketing, new media, revenovations, or other? People are poor nowadays, yes, so maybe the Redwoods (drivable from the continental US) makes sense -- but Hawaii? Many questions to be asked of WHY HI?
+
+[Which have gained or lost visitors year over year?]{.underline}\
+\
+In hindsight, 'year over year' was stupid to put in our Q, because what does that even mean? So instead I set a benchmark of '22 (post-covid). I traveled to California in 21 and it was NOT like traveling when I did in 22, so went with that as benchmark. When done as a percentage calculation (I could have done composite totals, but went with percentage because it felt more fair that Grand Canyon NP (has all the marketing and notoriety in the world lol) losing 10k visitors isnt as big of a fall as Hot Springs NP in Arkansas losing 10k (which is SUCH a cool spot, if you ever find yourself here in the Natural State).
+
+Anywho, the biggest GROWTH winners are Gulf Islands National Seashore and Yellowstone NP. Both of these are SUPER interesting to look into why. Gulf Island is literally southern MS + LA + AL and a tiny bit of the FL panhandle. I wonder what has driven this? I know there are new music festivals there, and for SEC + southern 'party' schools, Gulf Shores is a MASSIVE Spring Break attraction (so much so, local municipalities' police force videos warning spring breakers' have gone viral on SEC campuses for their fear-mongering tactics). These are also cheap beaches with LOTS of alcohol flowing with limited licenses (so I have been told), making me wonder if its because other beaches (California, Florida, Corpus Christi) are just too expensive for the common beach-goer, leaving these once-'hidden gems' to become staples? On the other hand – Yellowstone. Is it because of the TV show that it has seen such growth? Apparently the huge visitorship has had a major negative impact on conservation efforts – so maybe its a circular thing that its going away because people keep going, so it motivates more people to go?
+
+The biggest LOSS of visitors went to – Great Smoky Mountain NP, whose visitorship has seen a big fall since 2022 (but thats because the last half of 2024 and first half of 25 was basically un-visitable because of Helene and the roadways being blocked off to entry (according to Jack, who lived just five mins away from the park). Also, "STON" is one of the biggest drops, but i cannot find that park code existing online? I think it was Stonewall, the LGBTQ+ rights icon. Maybe it just lost its status as a NP, if it ever was? Many questions to be asked.
+
 ```{r}
 visitation_by_year <- read_csv("visitation_by_year.csv", skip = 3) |> clean_names()
 
@@ -66,34 +72,47 @@ JUST_NP_visitors |>
   labs(title = "Total National Park visits by year", x = "Year", y = "Total visits") +
   theme_minimal()
 
-park_change <- visitation_by_year |>
-  filter(year == 2024 | year == 2025) |>
-  pivot_wider(id_cols = park_name, names_from = year, values_from = trv, names_prefix = "visits_") |>
-  mutate(change = visits_2025 - visits_2024,
-         pct_change = change / visits_2024 * 100) |>
+# note to Prof Trielli: the version below is a more reformed version to get some points back for delibverable three
+
+visits_2022 <- lookin_at_main_data |>
+  filter(statistic == "TRV" & year == 2022) |>
+  group_by(unit_code) |>
+  summarise(visits_2022 = sum(value))
+
+visits_2025 <- lookin_at_main_data |>
+  filter(statistic == "TRV" & year == 2025) |>
+  group_by(unit_code) |>
+  summarise(visits_2025 = sum(value))
+
+CHANGE_since22_YERRR <- visits_2022 |>
+  inner_join(visits_2025, join_by(unit_code)) |>
+  mutate(change = visits_2025 - visits_2022, pct_change = (change / visits_2022) * 100) |>
   arrange(desc(change))
 
-park_change
+GAINERS <- CHANGE_since22_YERRR |> arrange(desc(change)) |> head(10)
+LOSERSSSSS <- CHANGE_since22_YERRR |> arrange(change) |> head(10)
+BIGGEST_EITHER_WAY <- bind_rows(GAINERS, LOSERSSSSS)
 
-top_and_bottom <- bind_rows(head(park_change, 5), tail(park_change, 5))
+#table  for yall non visual folks
+CHANGE_since22_YERRR
 
-top_and_bottom |>
+# graphic version ( i need blocks to see it lol)
+BIGGEST_EITHER_WAY |>
   ggplot() +
-  geom_col(aes(x = reorder(park_name, change), y = change, fill = change > 0)) +
+  geom_bar(aes(x = reorder(unit_code, change), weight = change)) +
   coord_flip() +
-  labs(title = "Biggest gains and losses in visits, 2024 to 2025",
-       x = "Park", y = "Change in visits", fill = "Gained?") +
-  theme_minimal()
+  theme_minimal() +
+  labs(title = "Gulf Islands Seashore, Yellowstone visits grow as Great Smokies sinks since '22", x = "Park code", y = "Change in visits, 2022 to 2025")
 
 ```
 
 # Q2: Helene Covid Smokies
 
-How did hurricane Helene impact visitation to Great Smoky Mountain NP? And has the traffic of visitors recovered? (WE HAVE DATA)
-It has been a long, slow climb for the Great Smoky Mountains National Park since Hurricane Helene devastated the park in Sept. 2024. It saw heavy increases in visitor ship in the last part of 2025, and appears on track to return to a "regular" visitorship by 2027, it has not hit the peak since before the storm, and should the data trend continue, wont be back to its peak until 2028. How does the park plan on recovering -- that is our grand question! We are curious WHY they have been delayed in re-opening roadways int he area, and now that theyre back open, how can they convince people to visit!
+[How did hurricane Helene impact visitation to Great Smoky Mountain NP? And has the traffic of visitors recovered?]{.underline}
+
+Hurricane Helene's visitorship was floored during the months of Helene (no surprise) through the begining of 2025, with the plummet lasting from Sept 24 til Jan 25. It is currently on its annual second-half-of-year decline that most national parks experience during colder months (see Q3). One thing that makes Great Smoky so odd is that its visitorship peaks in September (People likely visiting Knoxille and other TN colleges for football games deciding to go in September), but its overall Bell Curve of viewership appears to be slowly increasing over the last two cycles (Sept 23 and summer 24) as it trends back upward, and hopefully returns to its pre-Helene peak that it hit in Sept 2023.
 
 ```{r}
-
 smokies_since_covid <- read_csv('main_data.csv') |> clean_names() 
 
 smokies_since_covid |> 
@@ -103,14 +122,15 @@ smokies_since_covid |>
   ggplot(aes(x = date, y = value)) +
   geom_line() +
   geom_vline(xintercept = as.Date("2024-09-30"), color = "red", linetype = "dashed") +
-  labs(title = "Smoky Mountain NP climbing back to regular attendance numbers after Hurrice Helene in late 2024", x = "Month", y = "Total visits" ) + theme_minimal()
+  labs(title = "Smoky Mountain NP visits climbing back to regular post-Helene", x = "Month", y = "Total visits" ) + theme_minimal()
 
 ```
 
 # Q3: Covid ALL parks
 
-How did COVID impact visitation? (WE HAVE DATA)
-While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid.
+[How did COVID impact visitation?]{.underline}
+
+While the parks still have decent visitorship, the most popular months for traveling to the parks (June, July and August) have not returned to their peaks since before covid. The parks climbed the first three years after covid and have spent the last two summers hitting a peak slightly-less than the one it saw in 2023.
 
 ```{r}
 
@@ -130,8 +150,11 @@ ggplot(data = subset(covid_monthly_nps, date >= as.Date("2015-01-01")),
 
 # Q4: Nat. Mall Trump
 
-Is visitation to the WHITE HOUSE impacted by the affiliation of the current administration? (WE HAVE DATA)
-Note to Prof. Trielli: this is the problem we were trying to solve in class. any guidance you can provide would be appreciated!
+[Is visitation to the WHITE HOUSE impacted by the affiliation of the current administration?]{.underline}
+
+*{UPDATED NOTE to Prof. Trielli: For the intention of this question, we realized we could just add in aes lines and chart the data by year since its only focusing on Trump. I added an extra Q at the end though to help contrast the second part of the question which is "current administration"... meaning it has to be put against a backdrop of other presidents. So for this question, we can answer by just eyeballing the lines and seeing how it contrasts. But, for the greater data inquiry, see Q6 below.}*
+
+Overall, it is too hard to know if visitorship is on a trend upwards or downwards based solely on the SECOND Trump term, but we can see that visitorship to the White House has been on an overall decline after it was temporarily paused for visitors following 9/11. It saw a huge spike of visitorship in the second Obama term, but has been somewhat floating of an average of 250k visitors if you account for the major drops (Covid, Trump 1.0 protests) with the spikes.
 
 ```{r}
 
@@ -147,26 +170,77 @@ WHITEHOUSE_by_year <- WHITEHOUSE_by_year |>
 WHITEHOUSE_by_year |>
   ggplot() +
   geom_line(aes(x = year, y = total_visits)) +
+  geom_vline(xintercept = c(1981, 1989, 1993, 2001, 2009, 2017, 2021, 2025), color = "red", linetype = "dashed") +
+  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
   theme_minimal() +
   labs(title = "White House visits by year", x = "Year", y = "Total visits", caption = "Source: National Park Service")
-
-
-WHITEHOUSE_by_year |> filter('Park Name' == 'White House') |> pivot_longer(
-  cols = x2025:x1904,
-  names_to = "year",
-  names_transform = list(year = readr::parse_number),
-  values_to = "visitors"
-)
-
 
 
 ```
 
 # Q5: State up downs
 
-Which states have seen the biggest climbs and drops in national park visitation? 
+[Which states have seen the biggest climbs and drops in national park visitation?]{.underline}
 
 ```{r}
 TKTKTKTK
 ```
 
+# Q6: General White House up downs
+
+[Which administrations had the most visitors to the White House?]{.underline}
+
+*Note to prof Trielli -- I realized my previous question technically is best answered with context (like yes visitorship COULD be down during Trump but maybe it's overall on the rise?) so shame on me for being too nervous to confirm a fact without full background. Anywho, below is a chart of all presidents using the pivot tool you gave us and a bar graph of each president's terms.*
+
+```{r}
+
+LONG_mega_WH_DATA <- read_csv('main_data.csv') |>
+  clean_names() |>
+  filter(unit_code == "WHHO" & statistic == "TV") |>
+  group_by(year) |>
+  summarise(visitors = sum(value))
+
+LONG_mega_WH_DATA
+
+By_prezzy_numbers <- LONG_mega_WH_DATA |>
+  drop_na(visitors) |>
+  mutate(president = case_when(
+    year >= 2025 ~ "Trump (SECOND term)",
+    year >= 2021 ~ "Biden",
+    year >= 2017 ~ "Trump (FIRST term)",
+    year >= 2009 ~ "Obama",
+    year >= 2001 ~ "G.W. Bush",
+    year >= 1993 ~ "Clinton",
+    year >= 1989 ~ "G.H.W. Bush",
+    year >= 1981 ~ "Reagan",
+    year >= 1977 ~ "Carter",
+    year >= 1974 ~ "Ford",
+    year >= 1969 ~ "Nixon",
+    year >= 1963 ~ "L. Johnson",
+    year >= 1961 ~ "Kennedy",
+    year >= 1953 ~ "Eisenhower",
+    year >= 1945 ~ "Truman",
+    year >= 1933 ~ "F. Roosevelt",
+    year >= 1929 ~ "Hoover",
+    year >= 1923 ~ "Coolidge",
+    year >= 1921 ~ "Harding",
+    year >= 1913 ~ "Wilson",
+    year >= 1909 ~ "Taft",
+    .default = "T. Roosevelt")) |>
+  group_by(president) |>
+  summarise(total_visits = sum(visitors), first_year = min(year), years_counted = n()) |>
+  mutate(avg_per_year = total_visits / years_counted) |>
+  arrange(first_year)
+
+By_prezzy_numbers
+
+# lemme see visualize the numbers
+By_prezzy_numbers |>
+  ggplot() +
+  geom_bar(aes(x = reorder(president, first_year), weight = total_visits)) +
+  coord_flip() +
+  scale_y_continuous(labels = function(x) format(x, big.mark = ",", scientific = FALSE)) +
+  theme_minimal() +
+  labs(title = "Will Trump 2.0 continue slump of WH visitorship?", x = "President", y = "Total White House visits during tenure")
+
+```

@@ -39,8 +39,7 @@ Let's read in this data and examine it:
 
 ### Task 2: Read in data
 
-**Task** Run the following code and describe the dataframe it outputs. **Answer**
-It tells us the text from the enforcement order, just as a document.
+**Task** Run the following code and describe the dataframe it outputs. **Answer** It tells us the text from the enforcement order, just as a document.
 
 ```{r}
 alerts <- read_rds("data/md_doc_alerts.rds")
@@ -87,7 +86,7 @@ View(unique_words)
 
 ### Task 6: Make a column chart
 
-**Task** Run the following code and describe what the resulting graphic shows. Is it interesting? **Answer** Not really, since prepositional words like "the" and connecting phrases like "but" and "and" are on top. 
+**Task** Run the following code and describe what the resulting graphic shows. Is it interesting? **Answer** Not really, since prepositional words like "the" and connecting phrases like "but" and "and" are on top.
 
 Now we can look at the top words in this dataset. Let's limit ourselves to making a plot of the top 25 words, and we'll use the function `count` to do the counting:
 
@@ -133,8 +132,7 @@ From there, we can get a simple word frequency by just grouping them together an
 
 ### Task 8: Using anti_join
 
-**Task** Run the following code and describe the results. Is it more interesting than before? **Answer**
-Sorta, yea! Now its medical terminology, but not really anything out of the ordinary, per se.
+**Task** Run the following code and describe the results. Is it more interesting than before? **Answer** Sorta, yea! Now its medical terminology, but not really anything out of the ordinary, per se.
 
 ```{r}
 unique_words |>
@@ -271,8 +269,8 @@ Another popular use of text analysis is to measure the sentiment of a word - whe
 
 ### Task 14: Load the bing lexicon and produce sentiments for our 2021-2023 unique words
 
-**Task** Run the following code and describe the results. Do any of the sentiments seem incorrect or counter-intuitive? **Answer**
- Yes! "work" could be positive or negative. It is listed as positive, but it could be "X doctor cannot work in the state of Maryland ever again" and I can promise you the doctor does not see that as positive, lol!
+**Task** Run the following code and describe the results. Do any of the sentiments seem incorrect or counter-intuitive? **Answer** Yes! "work" could be positive or negative. It is listed as positive, but it could be "X doctor cannot work in the state of Maryland ever again" and I can promise you the doctor does not see that as positive, lol!
+
 ```{r}
 bing <- get_sentiments("bing")
 
