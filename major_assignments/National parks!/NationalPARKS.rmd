@@ -179,8 +179,85 @@ WHITEHOUSE_by_year |>
 
 [Which states have seen the biggest climbs and drops in national park visitation?]{.underline}
 
+For this question, because it is hard to pinpoint which parks belong to which states -- something subjective -- we instead decided to do the inverse, and ask which states' main claims of national park (via a TOURISM website) (https://www.nationalparktrips.com/parks/us-national-parks-by-state-list/) have seen the biggest climb. With that, we did a simple case_when for a new mutated column and found that the states whose main claims of national parks saw the biggest increase was California's Death Valley NP and Redwoods NP lead the charge for growth based solely on this list. 
+
 ```{r}
-TKTKTKTK
+
+State_looking <- read_csv('main_data.csv') |> clean_names()
+
+State_looking <- State_looking |>
+  mutate(state = case_when(
+    unit_code == "ACAD" ~ "Maine",
+    unit_code == "ARCH" ~ "Utah",
+    unit_code == "BADL" ~ "South Dakota",
+    unit_code == "BIBE" ~ "Texas",
+    unit_code == "BISC" ~ "Florida",
+    unit_code == "BLCA" ~ "Colorado",
+    unit_code == "BRCA" ~ "Utah",
+    unit_code == "CANY" ~ "Utah",
+    unit_code == "CARE" ~ "Utah",
+    unit_code == "CAVE" ~ "New Mexico",
+    unit_code == "CHIS" ~ "California",
+    unit_code == "CHIR" ~ "Arizona",
+    unit_code == "CONG" ~ "South Carolina",
+    unit_code == "CRLA" ~ "Oregon",
+    unit_code == "CUVA" ~ "Ohio",
+    unit_code == "DEVA" ~ "California",
+    unit_code == "DENA" ~ "Alaska",
+    unit_code == "DRTO" ~ "Florida",
+    unit_code == "EVER" ~ "Florida",
+    unit_code == "GAAR" ~ "Alaska",
+    unit_code == "JEFF" ~ "Missouri",
+    unit_code == "GLBA" ~ "Alaska",
+    unit_code == "GLAC" ~ "Montana",
+    unit_code == "GRCA" ~ "Arizona",
+    unit_code == "GRTE" ~ "Wyoming",
+    unit_code == "GRBA" ~ "Nevada",
+    unit_code == "GRSA" ~ "Colorado",
+    unit_code == "GRSM" ~ "Tennessee",
+    unit_code == "GUMO" ~ "Texas",
+    unit_code == "HALE" ~ "Hawaii",
+    unit_code == "HAVO" ~ "Hawaii",
+    unit_code == "HOSP" ~ "Arkansas",
+    unit_code == "INDU" ~ "Indiana",
+    unit_code == "ISRO" ~ "Michigan",
+    unit_code == "JOTR" ~ "California",
+    unit_code == "KATM" ~ "Alaska",
+    unit_code == "KEFJ" ~ "Alaska",
+    unit_code == "KICA" ~ "California",
+    unit_code == "KOVA" ~ "Alaska",
+    unit_code == "LACL" ~ "Alaska",
+    unit_code == "LAVO" ~ "California",
+    unit_code == "MACA" ~ "Kentucky",
+    unit_code == "MEVE" ~ "Colorado",
+    unit_code == "MORA" ~ "Washington",
+    unit_code == "NPSA" ~ "American Samoa",
+    unit_code == "NERI" ~ "West Virginia",
+    unit_code == "NOCA" ~ "Washington",
+    unit_code == "OLYM" ~ "Washington",
+    unit_code == "PEFO" ~ "Arizona",
+    unit_code == "PINN" ~ "California",
+    unit_code == "REDW" ~ "California",
+    unit_code == "ROMO" ~ "Colorado",
+    unit_code == "SAGU" ~ "Arizona",
+    unit_code == "SEQU" ~ "California",
+    unit_code == "SHEN" ~ "Virginia",
+    unit_code == "THRO" ~ "North Dakota",
+    unit_code == "VIIS" ~ "Virgin Islands",
+    unit_code == "VOYA" ~ "Minnesota",
+    unit_code == "WHSA" ~ "New Mexico",
+    unit_code == "WICA" ~ "South Dakota",
+    unit_code == "WRST" ~ "Alaska",
+    unit_code == "YELL" ~ "Wyoming",
+    unit_code == "YOSE" ~ "California",
+    unit_code == "ZION" ~ "Utah",
+    TRUE ~ NA_character_
+  )) |>
+group_by(state)
+
+
+State_looking |>
+  count(state, sort = TRUE)
 ```
 
 # Q6: General White House up downs
