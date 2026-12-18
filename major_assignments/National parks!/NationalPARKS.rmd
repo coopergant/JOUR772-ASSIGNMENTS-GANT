@@ -19,6 +19,8 @@ knitr::opts_chunk$set(echo = TRUE)
 
 Cooper, Cassie and Jack!
 
+### 500-word memo here: <https://docs.google.com/document/d/144cunvoaKiPqg3c1UiJGdOEcJQt5YKbmVRrwJsOGjyM/edit?usp=sharing>
+
 ### Notes are below
 
 feel free to add more!
@@ -179,7 +181,7 @@ WHITEHOUSE_by_year |>
 
 [Which states have seen the biggest climbs and drops in national park visitation?]{.underline}
 
-For this question, because it is hard to pinpoint which parks belong to which states -- something subjective -- we instead decided to do the inverse, and ask which states' main claims of national park (via a TOURISM website) (https://www.nationalparktrips.com/parks/us-national-parks-by-state-list/) have seen the biggest climb. With that, we did a simple case_when for a new mutated column and found that the states whose main claims of national parks saw the biggest increase was California's Death Valley NP and Redwoods NP lead the charge for growth based solely on this list. 
+For this question, because it is hard to pinpoint which parks belong to which states -- something subjective -- we instead decided to do the inverse, and ask which states' main claims of national park (via a TOURISM website) (<https://www.nationalparktrips.com/parks/us-national-parks-by-state-list/>) have seen the biggest climb. With that, we did a simple case_when for a new mutated column and found that the states whose main claims of national parks saw the biggest increase was California's Death Valley NP and Redwoods NP lead the charge for growth based solely on this list.
 
 ```{r}
 
